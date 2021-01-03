@@ -23,7 +23,7 @@ interface Food {
   name: string;
   description: string;
   price: number;
-  formattedPrice: string;
+  formattedValue: number;
   thumbnail_url: string;
 }
 
@@ -33,6 +33,18 @@ const Orders: React.FC = () => {
   useEffect(() => {
     async function loadOrders(): Promise<void> {
       // Load orders from API
+      try {
+        const response = await api.get('/orders');
+        setOrders(
+          response.data.map((order: Food) => ({
+            ...order,
+            formattedPrice: formatValue(order.price),
+            formattedValue: formatValue(order.price),
+          })),
+        );
+      } catch (err) {
+        console.log('Erro ao tentar carregar as orders na api.');
+      }
     }
 
     loadOrders();
